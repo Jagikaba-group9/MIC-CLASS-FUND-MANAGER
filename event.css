@@ -1,0 +1,132 @@
+ :root{
+      --accent1: #7c3aed; /* purple */
+      --accent2: #ec4899; /* pink */
+      --glass: rgba(255,255,255,0.85);
+      --muted: #6b7280;
+    }
+    body{
+      min-height:100vh;
+      background: linear-gradient(135deg,#fdf2f8 0%, #ecfeff 50%, #eef2ff 100%);
+      font-family: "Poppins", Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      padding-top: 80px; /* space for navbar */
+    }
+
+    /* Navbar Styling */
+    .navbar-custom {
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .navbar-custom .nav-link {
+      color: white !important;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+    .navbar-custom .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: white;
+      transition: width 0.3s;
+    }
+    .navbar-custom .nav-link:hover::after {
+      width: 100%;
+    }
+    .navbar-brand img {
+      height: 50px;
+      border-radius: 6px;
+      transition: transform .3s ease;
+    }
+    .navbar-brand img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Main App Styling */
+    .app-card{
+      max-width:1000px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.9));
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(16,24,40,0.12);
+      overflow: hidden;
+      padding: 22px;
+      position: relative;
+    }
+    /* scrolling marquee */
+    .marquee-wrap{
+      overflow: hidden;
+      white-space: nowrap;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;
+      padding: 6px 10px;
+    }
+    .marquee{
+      display:inline-block;
+      padding-left:100%;
+      animation: marquee 16s linear infinite;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+    @keyframes marquee{
+      from { transform: translateX(0%); }
+      to   { transform: translateX(-100%); }
+    }
+
+    h1.app-title{ font-size:1.6rem; margin:0; letter-spacing:1px; }
+    .small-muted{ color:var(--muted); font-size:0.9rem; }
+
+    .card-tilt{
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card-tilt:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(16,24,40,0.12); }
+
+    .btn-type { min: width 60;px; }
+
+    /* input autocomplete list */
+    #suggestions { 
+      position: absolute; 
+      z-index: 50; 
+      background: white; 
+      border-radius: 6px; 
+      box-shadow: 0 6px 18px rgba(16,24,40,0.08); 
+      max-height:220px; 
+      overflow:auto; 
+      width:100%; 
+      display: none;
+    }
+    #suggestions div{ padding:8px 10px; cursor:pointer; border-bottom:1px solid #f1f1f1; }
+    #suggestions div:hover{ background:#f7fafc; }
+
+    /* Toast notification */
+    .toast-notification {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color: white;
+      padding: 10px 14px;
+      border-radius: 8px;
+      box-shadow: 0 8px 26px rgba(16,24,40,0.12);
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Active section highlighting */
+    .section-active {
+      background-color: rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:760px){
+      .app-card{ padding:14px; }
+      .marquee { animation-duration: 12s; }
+      .btn-type { min-width:90px; }
+      .navbar-brand span { display: none; }
+    }
